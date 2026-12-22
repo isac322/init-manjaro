@@ -51,5 +51,10 @@ yay -Rns crudini --noconfirm --removemake
 
 mkdir -p ~/.config/environment.d
 echo 'PINENTRY=pinentry-qt' > ~/.config/environment.d/99-default-pinentry.conf
+# GTK_IM_MODULE and QT_IM_MODULE must stay unset: they make Wayland apps bypass KWin's input method.
+cat <<EOF > ~/.config/environment.d/51-input.conf
+QT_IM_MODULES=wayland;kime
+XMODIFIERS=@im=kime
+EOF
 mkdir -p ~/.gnupg
 echo 'pinentry-program /usr/bin/pinentry-kwallet' > ~/.gnupg/gpg-agent.conf
